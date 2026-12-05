@@ -8,8 +8,8 @@ pipeline {
                     credentialsId: "AWS",
                     accessKeyVariable: "AWS_ACCESS_KEY_ID",
                     secretKeyVariable: "AWS_SECRET_ACCESS_KEY"
-                ]]) {
-        stages {
+                ]])
+     stages {
         stage("Bulid") {
             steps{  
                 sh "terraform fmt -check"
@@ -29,6 +29,5 @@ pipeline {
                 echo "Terraform Deployed"
             }
         }
-    }
     }
 }
