@@ -5,7 +5,7 @@ pipeline {
     }
     withCredentials([[
                     $class: "AmazonWebServicesCredentialsBinding",
-                    credentialsId: "Task-Api-AWS",
+                    credentialsId: "AWS",
                     accessKeyVariable: "AWS_ACCESS_KEY_ID",
                     secretKeyVariable: "AWS_SECRET_ACCESS_KEY"
                 ]]) {
