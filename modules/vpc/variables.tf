@@ -1,4 +1,4 @@
 variable "vpc_cidr" {
-    description = "Cidr Value For VPC"
-    type = string
+  description = "Cidr Value For VPC"
+  type        = string
 }

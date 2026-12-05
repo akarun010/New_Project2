@@ -1,4 +1,4 @@
 variable "vpc_id" {
-    description = "VPC Id"
-    type = string
+  description = "VPC Id"
+  type        = string
 }
