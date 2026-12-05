@@ -12,6 +12,8 @@ pipeline {
         stage("Bulid") {
             steps{  
                 sh "terraform fmt -check"
+                sh 'aws sts get-caller-identity'
+                sh 'aws s3 ls s3://jenkins-s3practice/jenkins-project/'
                 sh "terraform init"
                 echo "Terraform Initialized"
             }
