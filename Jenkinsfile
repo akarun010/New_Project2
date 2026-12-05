@@ -32,7 +32,7 @@ pipeline {
         }
         stage("Deploy") {
             steps{
-                sh "terraform apply"
+                sh "terraform apply --auto-approve"
                 echo "Terraform Deployed"
             }
         }
