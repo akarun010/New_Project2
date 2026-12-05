@@ -20,7 +20,6 @@ pipeline {
         stage("Bulid") {
             steps{  
                 sh "terraform fmt -check"
-                sh 'TF_LOG=DEBUG terraform init -input=false'
                 sh "terraform init"
                 echo "Terraform Initialized"
             }
