@@ -4,7 +4,7 @@ pipeline {
         stage("Bulid") {
             steps{
                 sh "apt install terraform"
-                sh "terraform fmt"
+                sh "terraform fmt -check"
                 sh "terraform init"
                 echo "Terraform Initialized"
             }
