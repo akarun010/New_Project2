@@ -1,9 +1,12 @@
 pipeline {
     agent any
+    tools {
+        terraform 'terraform'
+    }
     stages {
         stage("Bulid") {
-            steps{
-                sh "terraform fmt"
+            steps{  
+                sh "terraform fmt -check"
                 sh "terraform init"
                 echo "Terraform Initialized"
             }
