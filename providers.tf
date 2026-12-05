@@ -1,6 +1,6 @@
 provider "vault" {
   address = "http://127.0.0.1:8200"
-  token   = credentials("VAULT_TOKEN")
+  token   = var.token
 }
 
 data "vault_generic_secret" "aws_credentials" {
