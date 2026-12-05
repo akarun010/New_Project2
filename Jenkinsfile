@@ -3,13 +3,7 @@ pipeline {
     tools {
         terraform 'terraform'
     }
-    withCredentials([[
-                    $class: "AmazonWebServicesCredentialsBinding",
-                    credentialsId: "AWS",
-                    accessKeyVariable: "AWS_ACCESS_KEY_ID",
-                    secretKeyVariable: "AWS_SECRET_ACCESS_KEY"
-                ]])
-     stages {
+    stages {
         stage("Bulid") {
             steps{  
                 sh "terraform fmt -check"
@@ -19,13 +13,27 @@ pipeline {
         }
         stage("Test") {
             steps{
-                sh "terraform plan"
+                 withCredentials([[
+                    $class: "AmazonWebServicesCredentialsBinding",
+                    credentialsId: "AWS",
+                    accessKeyVariable: "AWS_ACCESS_KEY_ID",
+                    secretKeyVariable: "AWS_SECRET_ACCESS_KEY"
+                ]]) {
+                      sh "terraform plan"
+                }
                 echo "Terraform Tested"
             }
         }
         stage("Deploy") {
             steps{
-                sh "terraform apply"
+                 withCredentials([[
+                    $class: "AmazonWebServicesCredentialsBinding",
+                    credentialsId: "AWS",
+                    accessKeyVariable: "AWS_ACCESS_KEY_ID",
+                    secretKeyVariable: "AWS_SECRET_ACCESS_KEY"
+                ]]) {
+                     sh "terraform apply"
+                }
                 echo "Terraform Deployed"
             }
         }
